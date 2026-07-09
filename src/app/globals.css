@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #2563EB;
+  --secondary: #4F46E5;
+  --accent: #0EA5E9;
+  --background: #FFFFFF;
+  --light-bg: #F8FAFC;
+  --section-bg: #F1F5F9;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --border: #E2E8F0;
+  --success: #10B981;
+}
+
+@theme inline {
+  --color-primary: #2563EB;
+  --color-secondary: #4F46E5;
+  --color-accent: #0EA5E9;
+  --color-light-bg: #F8FAFC;
+  --color-section-bg: #F1F5F9;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-border: #E2E8F0;
+  --color-success: #10B981;
+  --font-sans: 'Inter', 'Manrope', 'Plus Jakarta Sans', sans-serif;
+  --font-manrope: 'Manrope', sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Manrope', 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #2563EB, #4F46E5, #0EA5E9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #2563EB, #4F46E5);
+}
+
+.gradient-bg-light {
+  background: linear-gradient(135deg, #EEF2FF, #E0F2FE);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-gradient {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.12), transparent),
+              radial-gradient(ellipse 50% 40% at 80% 20%, rgba(79, 70, 229, 0.08), transparent),
+              linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+.section-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 50%, #F1F5F9 100%);
+}
+
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.15), 0 8px 24px -6px rgba(37, 99, 235, 0.1);
+}
+
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #2563EB, #4F46E5, #0EA5E9, #2563EB);
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.glow-border:hover::before {
+  opacity: 1;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.magnetic-btn {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.blur-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563EB, #4F46E5, #0EA5E9);
+  z-index: 9999;
+  transition: width 0.1s ease;
+}
+
+.parallax-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+.parallax-inner {
+  will-change: transform;
+}
+
+.animate-counter {
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .glass {
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
+
+::selection {
+  background: #2563EB;
+  color: white;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
