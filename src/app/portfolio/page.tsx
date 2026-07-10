@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import Link from "next/link"
 import { ExternalLink, Search } from "lucide-react"
 import SectionHeading from "@/components/SectionHeading"
 
@@ -85,39 +86,40 @@ export default function Portfolio() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.4 }}
-                  className="group relative rounded-2xl overflow-hidden shadow-lg bg-white border border-gray-100 card-hover"
                 >
-                  <div className="relative overflow-hidden h-56">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
-                      <a
-                        href="#"
-                        className="text-white flex items-center gap-2 font-medium hover:underline"
-                      >
-                        View Project <ExternalLink className="w-4 h-4" />
-                      </a>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
-                      {project.category}
-                    </span>
-                    <h3 className="text-lg font-bold text-gray-900 mt-3 mb-3">{project.title}</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-md"
-                        >
-                          {tag}
+                  <Link
+                    href={`/portfolio/${project.id}`}
+                    className="group relative rounded-2xl overflow-hidden shadow-lg bg-white border border-gray-100 card-hover block"
+                  >
+                    <div className="relative overflow-hidden h-56">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end p-6">
+                        <span className="text-white flex items-center gap-2 font-medium">
+                          View Project <ExternalLink className="w-4 h-4" />
                         </span>
-                      ))}
+                      </div>
                     </div>
-                  </div>
+                    <div className="p-6">
+                      <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+                        {project.category}
+                      </span>
+                      <h3 className="text-lg font-bold text-gray-900 mt-3 mb-3">{project.title}</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-md"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </Link>
                 </motion.div>
               ))}
             </AnimatePresence>

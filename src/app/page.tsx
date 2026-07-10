@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import HeroSection from "@/components/HeroSection"
 import TrustedBy from "@/components/TrustedBy"
 import AboutSection from "@/components/AboutSection"
@@ -9,11 +10,24 @@ import PortfolioSection from "@/components/PortfolioSection"
 import Testimonials from "@/components/Testimonials"
 import CaseStudies from "@/components/CaseStudies"
 import IndustriesSection from "@/components/IndustriesSection"
-import PricingSection from "@/components/PricingSection"
+
 import FAQSection from "@/components/FAQSection"
 import BlogSection from "@/components/BlogSection"
 import CTASection from "@/components/CTASection"
 import ContactSection from "@/components/ContactSection"
+
+export const metadata: Metadata = {
+  title: "Enterprise Digital Solutions & IT Services | Silicon Valley Innovation",
+  description:
+    "BharatIO delivers enterprise-grade digital solutions from San Francisco. We help Fortune 500 companies with cloud computing, AI/ML, web & mobile development, and digital transformation.",
+  openGraph: {
+    title: "BharatIO | Enterprise Digital Solutions — Silicon Valley Innovation",
+    description:
+      "U.S.-based enterprise IT services and digital transformation partner serving Fortune 500 companies.",
+    url: "https://bharatio.com",
+  },
+  alternates: { canonical: "https://bharatio.com" },
+}
 
 export default function Home() {
   return (
@@ -29,7 +43,6 @@ export default function Home() {
       <Testimonials />
       <CaseStudies />
       <IndustriesSection />
-      <PricingSection />
       <FAQSection />
       <BlogSection />
       <CTASection />

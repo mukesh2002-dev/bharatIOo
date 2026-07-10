@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import logo from "@/assets/logo.webp"
+import logo from "@/assets/logo.svg"
 import { Globe, ExternalLink, MessageCircle, Video } from "lucide-react"
 
 const services = [
@@ -15,19 +15,19 @@ const services = [
 ]
 
 const resources = [
-  { name: "Documentation", href: "#" },
-  { name: "Tutorials", href: "#" },
+  { name: "Documentation", href: "/documentation" },
+  { name: "Tutorials", href: "/tutorials" },
   { name: "Blog", href: "/blog" },
-  { name: "Case Studies", href: "#" },
-  { name: "Whitepapers", href: "#" },
+  { name: "Case Studies", href: "/case-studies" },
+  { name: "Whitepapers", href: "/whitepapers" },
 ]
 
 const companyLinks = [
   { name: "About Us", href: "/about" },
-  { name: "Careers", href: "#" },
-  { name: "Partners", href: "#" },
-  { name: "Press Kit", href: "#" },
-  { name: "Privacy Policy", href: "#" },
+  { name: "Careers", href: "/careers" },
+  { name: "Partners", href: "/partners" },
+  { name: "Press Kit", href: "/press-kit" },
+  { name: "Privacy Policy", href: "/privacy-policy" },
 ]
 
 const socialLinks = [
@@ -39,7 +39,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-300 pt-16 pb-6">
+    <footer className="bg-white text-gray-600 pt-16 pb-6 border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
@@ -52,7 +52,7 @@ export default function Footer() {
                 className="h-16 w-auto object-contain"
               />
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+            <p className="text-gray-500 text-sm leading-relaxed mb-6">
               U.S.-based digital transformation partner serving Fortune 500
               companies and high-growth startups across America.
             </p>
@@ -62,7 +62,7 @@ export default function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition-colors"
+                  className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors text-gray-600"
                 >
                   <Icon size={16} />
                 </Link>
@@ -71,11 +71,11 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4">Services</h4>
+            <h4 className="font-semibold text-gray-900 mb-4">Services</h4>
             <ul className="space-y-2.5">
               {services.map((item) => (
                 <li key={item.name}>
-                  <Link href={item.href} className="text-sm hover:text-white transition-colors">
+                  <Link href={item.href} className="text-sm hover:text-blue-600 transition-colors">
                     {item.name}
                   </Link>
                 </li>
@@ -84,11 +84,11 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4">Resources</h4>
+            <h4 className="font-semibold text-gray-900 mb-4">Resources</h4>
             <ul className="space-y-2.5">
               {resources.map((item) => (
                 <li key={item.name}>
-                  <Link href={item.href} className="text-sm hover:text-white transition-colors">
+                  <Link href={item.href} className="text-sm hover:text-blue-600 transition-colors">
                     {item.name}
                   </Link>
                 </li>
@@ -97,22 +97,22 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white mb-4">Company</h4>
+            <h4 className="font-semibold text-gray-900 mb-4">Company</h4>
             <ul className="space-y-2.5 mb-6">
               {companyLinks.map((item) => (
                 <li key={item.name}>
-                  <Link href={item.href} className="text-sm hover:text-white transition-colors">
+                  <Link href={item.href} className="text-sm hover:text-blue-600 transition-colors">
                     {item.name}
                   </Link>
                 </li>
               ))}
             </ul>
-            <h4 className="font-semibold text-white mb-3">Newsletter</h4>
+            <h4 className="font-semibold text-gray-900 mb-3">Newsletter</h4>
             <div className="flex">
               <input
                 type="email"
                 placeholder="Your email"
-                className="flex-1 px-4 py-2.5 text-sm rounded-l-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 outline-none focus:border-blue-500 transition-colors"
+                className="flex-1 px-4 py-2.5 text-sm rounded-l-lg bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400 outline-none focus:border-blue-500 transition-colors"
               />
               <button className="px-4 py-2.5 text-sm font-semibold gradient-bg rounded-r-lg hover:shadow-lg hover:shadow-blue-500/30 transition-all text-white">
                 Subscribe
@@ -121,7 +121,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-gray-800 text-center text-gray-500 text-sm">
+        <div className="mt-12 pt-6 border-t border-gray-200 text-center text-gray-400 text-sm">
           &copy; {new Date().getFullYear()} BharatIO Inc. All rights reserved. Headquartered in San Francisco, CA.
         </div>
       </div>

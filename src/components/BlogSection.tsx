@@ -40,37 +40,38 @@ export default function BlogSection() {
         />
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           {posts.map((post, i) => (
-            <motion.article
-              key={post.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
-              className="group rounded-2xl overflow-hidden bg-white border border-gray-100 shadow-sm hover:shadow-lg transition-all"
-            >
-              <div className="relative overflow-hidden aspect-[16/10]">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  width={600}
-                  height={375}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-blue-600 backdrop-blur-sm">
-                  {post.category}
-                </span>
-              </div>
-              <div className="p-6">
-                <div className="flex items-center gap-2 text-xs text-gray-400 mb-2">
-                  <Calendar size={14} />
-                  <span>{post.date}</span>
+            <Link href={`/blog/${i + 1}`} key={post.title}>
+              <motion.article
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: i * 0.15 }}
+                className="group rounded-2xl overflow-hidden bg-white border border-gray-100 shadow-sm hover:shadow-lg transition-all"
+              >
+                <div className="relative overflow-hidden aspect-[16/10]">
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    width={600}
+                    height={375}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-blue-600 backdrop-blur-sm">
+                    {post.category}
+                  </span>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
-                  <Link href="#">{post.title}</Link>
-                </h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{post.excerpt}</p>
-              </div>
-            </motion.article>
+                <div className="p-6">
+                  <div className="flex items-center gap-2 text-xs text-gray-400 mb-2">
+                    <Calendar size={14} />
+                    <span>{post.date}</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">{post.excerpt}</p>
+                </div>
+              </motion.article>
+            </Link>
           ))}
         </div>
       </div>

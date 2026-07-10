@@ -1,7 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import logo from "@/assets/logo.webp";
+import logo from "../assets/logo.svg";
+
 import Image from "next/image";
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -37,7 +38,7 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled ? "py-3 shadow-lg" : "py-5"
-      } bg-white/80 backdrop-blur-xl border-b border-gray-100`}
+      }       bg-white border-b border-gray-100 shadow-sm`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
        <Link href="/" className="flex items-center">
@@ -84,13 +85,21 @@ export default function Navbar() {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "tween", duration: 0.3 }}
-            className="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-50 flex flex-col p-6 md:hidden"
-          >
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/50 z-40 md:hidden"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "tween", duration: 0.3 }}
+              className="fixed top-0 right-0 h-full w-full sm:w-80 bg-white/95 backdrop-blur-xl shadow-2xl z-50 flex flex-col p-6 md:hidden"
+            >
             <div className="flex justify-end mb-8">
               <button
                 onClick={() => setMobileOpen(false)}
@@ -122,6 +131,7 @@ export default function Navbar() {
               Get Started
             </Link>
           </motion.div>
+          </>
         )}
       </AnimatePresence>
     </nav>

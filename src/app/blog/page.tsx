@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Calendar, Clock, ChevronLeft, ChevronRight, Search, ArrowRight } from "lucide-react"
-import SectionHeading from "@/components/SectionHeading"
+import Link from "next/link"
+import { Calendar, Clock, Search, ArrowRight, ChevronRight } from "lucide-react"
 
 const categories = ["All", "Technology", "Design", "Business", "AI & ML", "Cloud"]
 
@@ -83,11 +83,12 @@ const recentPosts = posts.slice(0, 4)
 
 const allTags = ["React", "Next.js", "TypeScript", "AWS", "AI", "Design", "Kubernetes", "Python", "DevOps", "Cloud", "Mobile", "Security"]
 
-const fadeUp = {
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.6 },
+const categoryColors: Record<string, string> = {
+  Technology: "bg-blue-50 text-blue-600",
+  Design: "bg-purple-50 text-purple-600",
+  Business: "bg-emerald-50 text-emerald-600",
+  "AI & ML": "bg-amber-50 text-amber-600",
+  Cloud: "bg-cyan-50 text-cyan-600",
 }
 
 export default function Blog() {
@@ -102,189 +103,199 @@ export default function Blog() {
   })
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden py-32 md:py-40">
+    <div className="min-h-screen bg-white">
+      <section className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-24">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-500" />
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
+        <div className="absolute inset-0">
+          <div className="absolute top-20 left-10 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-10 right-10 w-80 h-80 bg-cyan-300/20 rounded-full blur-3xl" />
+        </div>
         <div className="relative max-w-7xl mx-auto px-6 text-center">
+          <motion.span
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-block px-4 py-1.5 bg-white/20 text-white text-sm font-semibold rounded-full backdrop-blur-sm mb-6"
+          >
+            Our Blog
+          </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="text-5xl md:text-7xl font-bold text-white mb-6"
+            className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
           >
-            Our Blog
+            Insights &{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 to-blue-200">
+              Thought Leadership
+            </span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-xl text-blue-100 max-w-2xl mx-auto"
+            className="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed"
           >
             Insights, tutorials, and thought leadership from our team of experts
           </motion.p>
         </div>
       </section>
 
-      {/* Search & Categories */}
-      <section className="py-16 bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row gap-6 items-center justify-between mb-8">
-            <div className="relative w-full md:w-96">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+      <section className="sticky top-20 z-30 bg-white/95 backdrop-blur-md border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div className="relative w-full md:w-80">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               <input
                 type="text"
                 placeholder="Search articles..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 text-gray-900"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 text-gray-900 text-sm"
               />
             </div>
-          </div>
-          <div className="flex flex-wrap gap-3 justify-center md:justify-start">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                  activeCategory === cat
-                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
+                    activeCategory === cat
+                      ? "bg-blue-600 text-white shadow-md"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Blog Posts + Sidebar */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Main Content */}
+          <div className="grid lg:grid-cols-3 gap-10">
             <div className="lg:col-span-2">
               {filteredPosts.length === 0 ? (
                 <div className="text-center py-20">
-                  <p className="text-gray-500 text-lg">No articles found matching your search.</p>
+                  <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gray-100 flex items-center justify-center">
+                    <Search className="w-8 h-8 text-gray-400" />
+                  </div>
+                  <p className="text-gray-900 text-lg font-medium mb-2">No articles found</p>
+                  <p className="text-gray-500">Try adjusting your search or filter.</p>
                 </div>
               ) : (
-                <div className="grid sm:grid-cols-2 gap-8">
+                <div className="grid sm:grid-cols-2 gap-6">
                   {filteredPosts.map((post, i) => (
-                    <motion.article
+                    <motion.div
                       key={post.id}
                       initial={{ opacity: 0, y: 30 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: i * 0.1 }}
-                      className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 card-hover group"
+                      viewport={{ once: true, margin: "-40px" }}
+                      transition={{ duration: 0.5, delay: i * 0.08 }}
                     >
-                      <div className="overflow-hidden h-48">
-                        <img
-                          src={post.image}
-                          alt={post.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      </div>
-                      <div className="p-6">
-                        <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="w-3.5 h-3.5" /> {post.date}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5" /> {post.readTime}
-                          </span>
+                      <Link
+                        href={`/blog/${post.id}`}
+                        className="group block bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-blue-200 hover:shadow-lg transition-all duration-300 h-full"
+                      >
+                        <div className="overflow-hidden aspect-[16/10]">
+                          <img
+                            src={post.image}
+                            alt={post.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
                         </div>
-                        <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full mb-3 inline-block">
-                          {post.category}
-                        </span>
-                        <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
-                          {post.title}
-                        </h3>
-                        <p className="text-gray-600 text-sm mb-4 line-clamp-2">{post.excerpt}</p>
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-3">
-                            <img
-                              src={post.author.avatar}
-                              alt={post.author.name}
-                              className="w-8 h-8 rounded-full object-cover"
-                            />
-                            <span className="text-sm font-medium text-gray-700">{post.author.name}</span>
+                        <div className="p-5">
+                          <div className="flex items-center gap-3 text-xs text-gray-400 mb-2">
+                            <span className="flex items-center gap-1">
+                              <Calendar className="w-3.5 h-3.5" /> {post.date}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-3.5 h-3.5" /> {post.readTime}
+                            </span>
                           </div>
-                          <a href="#" className="text-blue-600 hover:text-blue-700 transition-colors">
-                            <ArrowRight className="w-4 h-4" />
-                          </a>
+                          <span className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-md mb-3 ${categoryColors[post.category] || "bg-gray-50 text-gray-600"}`}>
+                            {post.category}
+                          </span>
+                          <h3 className="text-base font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
+                            {post.title}
+                          </h3>
+                          <p className="text-gray-500 text-sm leading-relaxed line-clamp-2 mb-4">
+                            {post.excerpt}
+                          </p>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <img
+                                src={post.author.avatar}
+                                alt={post.author.name}
+                                className="w-7 h-7 rounded-full object-cover ring-2 ring-gray-100"
+                              />
+                              <span className="text-sm text-gray-600">{post.author.name}</span>
+                            </div>
+                            <span className="text-blue-600 group-hover:translate-x-1 transition-transform">
+                              <ArrowRight className="w-4 h-4" />
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    </motion.article>
+                      </Link>
+                    </motion.div>
                   ))}
                 </div>
               )}
 
-              {/* Pagination */}
-              <div className="flex items-center justify-center gap-4 mt-12">
-                <button className="flex items-center gap-2 px-6 py-3 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-100 transition-all font-medium disabled:opacity-50 disabled:cursor-not-allowed">
-                  <ChevronLeft className="w-4 h-4" /> Previous
+              <div className="flex items-center justify-center gap-3 mt-12">
+                <button className="px-5 py-2.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all text-sm font-medium disabled:opacity-50">
+                  Previous
                 </button>
-                <div className="flex gap-2">
-                  <span className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-center font-medium text-sm">
+                <div className="flex gap-1.5">
+                  <span className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-medium text-sm shadow-md">
                     1
                   </span>
-                  <span className="w-10 h-10 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center font-medium text-sm hover:bg-gray-200 transition-colors cursor-pointer">
+                  <span className="w-9 h-9 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center font-medium text-sm hover:bg-gray-200 transition-colors cursor-pointer">
                     2
                   </span>
-                  <span className="w-10 h-10 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center font-medium text-sm hover:bg-gray-200 transition-colors cursor-pointer">
+                  <span className="w-9 h-9 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center font-medium text-sm hover:bg-gray-200 transition-colors cursor-pointer">
                     3
                   </span>
                 </div>
-                <button className="flex items-center gap-2 px-6 py-3 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-100 transition-all font-medium">
-                  Next <ChevronRight className="w-4 h-4" />
+                <button className="px-5 py-2.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all text-sm font-medium">
+                  Next
                 </button>
               </div>
             </div>
 
-            {/* Sidebar */}
-            <aside className="space-y-10">
-              {/* Categories */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100"
-              >
-                <h3 className="text-lg font-bold text-gray-900 mb-6">Categories</h3>
-                <ul className="space-y-4">
+            <aside className="space-y-8">
+              <div className="bg-white rounded-xl p-6 border border-gray-200">
+                <h3 className="text-base font-bold text-gray-900 mb-5 flex items-center gap-2">
+                  <span className="w-1 h-5 bg-blue-600 rounded-full" />
+                  Categories
+                </h3>
+                <ul className="space-y-2">
                   {sidebarCategories.map((cat) => (
                     <li key={cat.name}>
                       <button
                         onClick={() => setActiveCategory(cat.name)}
-                        className="flex items-center justify-between w-full text-gray-600 hover:text-blue-600 transition-colors group"
+                        className="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-all group text-sm"
                       >
-                        <span className="group-hover:translate-x-1 transition-transform">{cat.name}</span>
-                        <span className="text-sm bg-gray-100 px-2.5 py-1 rounded-full text-gray-500">{cat.count}</span>
+                        <span>{cat.name}</span>
+                        <span className="text-xs bg-gray-100 px-2 py-0.5 rounded-md text-gray-500 group-hover:bg-blue-100 group-hover:text-blue-600 transition-colors">{cat.count}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </div>
 
-              {/* Recent Posts */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100"
-              >
-                <h3 className="text-lg font-bold text-gray-900 mb-6">Recent Posts</h3>
-                <ul className="space-y-5">
+              <div className="bg-white rounded-xl p-6 border border-gray-200">
+                <h3 className="text-base font-bold text-gray-900 mb-5 flex items-center gap-2">
+                  <span className="w-1 h-5 bg-blue-600 rounded-full" />
+                  Recent Posts
+                </h3>
+                <ul className="space-y-4">
                   {recentPosts.map((post) => (
                     <li key={post.id}>
-                      <a href="#" className="flex gap-4 group">
-                        <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
+                      <Link href={`/blog/${post.id}`} className="flex gap-3 group">
+                        <div className="w-14 h-14 rounded-lg overflow-hidden flex-shrink-0">
                           <img
                             src={post.image}
                             alt={post.title}
@@ -295,34 +306,30 @@ export default function Blog() {
                           <p className="text-sm font-medium text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2">
                             {post.title}
                           </p>
-                          <p className="text-xs text-gray-500 mt-1">{post.date}</p>
+                          <p className="text-xs text-gray-400 mt-1">{post.date}</p>
                         </div>
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </div>
 
-              {/* Tags */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100"
-              >
-                <h3 className="text-lg font-bold text-gray-900 mb-6">Tags</h3>
+              <div className="bg-white rounded-xl p-6 border border-gray-200">
+                <h3 className="text-base font-bold text-gray-900 mb-5 flex items-center gap-2">
+                  <span className="w-1 h-5 bg-blue-600 rounded-full" />
+                  Tags
+                </h3>
                 <div className="flex flex-wrap gap-2">
                   {allTags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1.5 bg-gray-100 text-gray-600 text-sm rounded-full hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+                      className="px-3 py-1.5 bg-gray-100 text-gray-600 text-xs rounded-lg hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer font-medium"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             </aside>
           </div>
         </div>
