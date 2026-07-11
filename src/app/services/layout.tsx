@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description:
       "Enterprise IT services including web development, mobile apps, cloud solutions, UI/UX design, AI & ML, and cybersecurity. Based in San Francisco, serving Fortune 500 companies.",
   },
-  alternates: { canonical: "https://bharatio.com/services" },
+  alternates: { canonical: "https://www.bharat-io.com/services" },
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

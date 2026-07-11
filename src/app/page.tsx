@@ -17,16 +17,16 @@ import CTASection from "@/components/CTASection"
 import ContactSection from "@/components/ContactSection"
 
 export const metadata: Metadata = {
-  title: "Enterprise Digital Solutions & IT Services | Silicon Valley Innovation",
+  title: "BharatIO",
   description:
     "BharatIO delivers enterprise-grade digital solutions from San Francisco. We help Fortune 500 companies with cloud computing, AI/ML, web & mobile development, and digital transformation.",
   openGraph: {
     title: "BharatIO | Enterprise Digital Solutions — Silicon Valley Innovation",
     description:
       "U.S.-based enterprise IT services and digital transformation partner serving Fortune 500 companies.",
-    url: "https://bharatio.com",
+    url: "https://www.bharat-io.com",
   },
-  alternates: { canonical: "https://bharatio.com" },
+  alternates: { canonical: "https://www.bharat-io.com" },
 }
 
 export default function Home() {

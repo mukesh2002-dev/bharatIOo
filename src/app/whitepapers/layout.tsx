@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description:
       "In-depth research and analysis from BharatIO's experts. Download whitepapers on cloud computing, AI, digital transformation, and cybersecurity.",
   },
-  alternates: { canonical: "https://bharatio.com/whitepapers" },
+  alternates: { canonical: "https://www.bharat-io.com/whitepapers" },
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

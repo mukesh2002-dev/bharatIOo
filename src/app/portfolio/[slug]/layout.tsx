@@ -57,7 +57,7 @@ export async function generateMetadata({
       description: project?.desc ?? "",
     },
     alternates: {
-      canonical: `https://bharatio.com/portfolio/${slug}`,
+      canonical: `https://www.bharat-io.com/portfolio/${slug}`,
     },
   }
 }

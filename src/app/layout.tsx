@@ -26,13 +26,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteUrl = "https://bharatio.com"
+const siteUrl = "https://www.bharat-io.com"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BharatIO | Enterprise Digital Solutions — Silicon Valley Innovation",
-    template: "%s | BharatIO — Enterprise Digital Solutions",
+    default: "BharatIO ",
+    template: "%s | BharatIO — ",
   },
   description:
     "U.S.-based enterprise IT services and digital transformation partner. We help Fortune 500 companies and high-growth startups build powerful digital solutions from our San Francisco headquarters.",
@@ -60,22 +60,34 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "BharatIO",
-    title: "BharatIO | Enterprise Digital Solutions — Silicon Valley Innovation",
+    title: "BharatIO ",
     description:
       "America's trusted digital transformation partner. Premium IT services for enterprises from our SF headquarters.",
     url: siteUrl,
-    images: [{ url: `${siteUrl}/logo.webp`, width: 1200, height: 630, alt: "BharatIO — Enterprise Digital Solutions" }],
+    images: [{ url: `${siteUrl}/logo.webp`, width: 1200, height: 630, alt: "BharatIO" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BharatIO | Enterprise Digital Solutions",
+    title: "BharatIO ",
     description:
       "U.S.-based enterprise IT services and digital transformation partner serving Fortune 500 companies.",
     images: [`${siteUrl}/logo.webp`],
     creator: "@bharatio",
   },
   alternates: { canonical: siteUrl },
-  icons: { icon: "/favicon.ico", apple: "/logo.webp" },
+  verification: {
+    google: "HuKr84bZh3QA5jHy5ItvGS0zhBAgoUIdE0Q-nhSBl6c",
+  },
+  icons: {
+    icon: [
+      {
+        url: "/favicon.png",
+        type: "image/png",
+        sizes: "32x32",
+      },
+    ],
+    shortcut: "/favicon.png",
+  },
   manifest: "/site.webmanifest",
   category: "technology",
 };

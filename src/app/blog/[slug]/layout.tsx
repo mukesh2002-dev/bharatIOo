@@ -44,7 +44,7 @@ export async function generateMetadata({
       title: post?.title ?? "Blog Post | BharatIO",
       description: post?.desc ?? "",
     },
-    alternates: { canonical: `https://bharatio.com/blog/${slug}` },
+    alternates: { canonical: `https://www.bharat-io.com/blog/${slug}` },
   }
 }
 

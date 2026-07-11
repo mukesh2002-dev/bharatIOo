@@ -13,6 +13,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/",
       },
     ],
-    sitemap: "https://bharatio.com/sitemap.xml",
+    sitemap: "https://www.bharat-io.com/sitemap.xml",
   }
 }

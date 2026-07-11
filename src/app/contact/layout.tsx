@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description:
       "Get in touch with BharatIO's team. Based in San Francisco, serving Fortune 500 companies and high-growth startups across America with enterprise IT solutions.",
   },
-  alternates: { canonical: "https://bharatio.com/contact" },
+  alternates: { canonical: "https://www.bharat-io.com/contact" },
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

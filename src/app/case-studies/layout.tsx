@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description:
       "Real projects, real results. Browse BharatIO's case studies showcasing digital transformation, cloud migration, AI implementation, and mobile development for enterprise clients.",
   },
-  alternates: { canonical: "https://bharatio.com/case-studies" },
+  alternates: { canonical: "https://www.bharat-io.com/case-studies" },
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

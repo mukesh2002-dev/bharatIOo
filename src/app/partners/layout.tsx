@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description:
       "Join BharatIO's partner ecosystem. Technology partners, solution partners, and channel partners — grow your business with us.",
   },
-  alternates: { canonical: "https://bharatio.com/partners" },
+  alternates: { canonical: "https://www.bharat-io.com/partners" },
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

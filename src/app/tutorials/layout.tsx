@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description:
       "Expert-led tutorials covering web development, cloud architecture, AI/ML, and more. Learn at your own pace with BharatIO.",
   },
-  alternates: { canonical: "https://bharatio.com/tutorials" },
+  alternates: { canonical: "https://www.bharat-io.com/tutorials" },
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

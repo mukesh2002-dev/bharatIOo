@@ -1,4 +1,4 @@
-const BASE_URL = "https://bharatio.com"
+const BASE_URL = "https://www.bharat-io.com"
 
 const routes = [
   "", "/about", "/services", "/portfolio", "/blog", "/contact",

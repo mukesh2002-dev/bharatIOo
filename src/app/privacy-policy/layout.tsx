@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     description:
       "BharatIO's privacy policy. Learn how we collect, use, and protect your personal information.",
   },
-  alternates: { canonical: "https://bharatio.com/privacy-policy" },
+  alternates: { canonical: "https://www.bharat-io.com/privacy-policy" },
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
