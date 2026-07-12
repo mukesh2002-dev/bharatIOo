@@ -6,11 +6,10 @@ import { MapPin, Mail, Phone, Clock, Send, Globe, ExternalLink, MessageCircle, V
 import SectionHeading from "./SectionHeading"
 
 const contactInfo = [
-  { icon: MapPin, label: "Visit Us", value: "200 Innovation Drive, Suite 400\nSan Francisco, CA 94105" },
-  { icon: MapPin, label: "New York Office", value: "100 Broadway, 15th Floor\nNew York, NY 10005" },
-  { icon: Mail, label: "Email Us", value: "hello@BharatIO.com" },
-  { icon: Phone, label: "Call Us", value: "+1 (888) 555-NEXT" },
-  { icon: Clock, label: "Working Hours", value: "Mon-Fri: 9AM - 6PM PST\nWeekend: By appointment" },
+  { icon: MapPin, label: "Visit Us", value: "Ballabgarh, Faridabad sec 58 CN-46" },
+  { icon: Mail, label: "Email Us", value: "innovate@bharat-io.com" },
+  { icon: Phone, label: "Call Us", value: "+919821474604" },
+  { icon: Clock, label: "Working Hours", value: "Mon-Fri: 9AM - 6PM\nWeekend: By appointment" },
 ]
 
 const socialLinks = [

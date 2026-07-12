@@ -7,11 +7,11 @@ import SectionHeading from "@/components/SectionHeading"
 
 const offices = [
   {
-    city: "San Francisco",
-    address: "200 Innovation Drive, Suite 400, San Francisco, CA 94105",
+    city: "Faridabad",
+    address: "Ballabgarh, Faridabad sec 58 CN-46",
     image: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&h=400&fit=crop",
-    phone: "+1 (888) 555-NEXT",
-    email: "sf@BharatIO.com",
+    phone: "+919821474604",
+    email: "innovate@bharat-io.com",
   },
   {
     city: "New York",
@@ -230,7 +230,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-sm text-blue-200">Email</p>
-                      <p className="font-medium">hello@BharatIO.com</p>
+                      <p className="font-medium">innovate@bharat-io.com</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -239,7 +239,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-sm text-blue-200">Phone</p>
-                      <p className="font-medium">+1 (888) 555-NEXT</p>
+                      <p className="font-medium">+919821474604</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -248,7 +248,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-sm text-blue-200">HQ Address</p>
-                      <p className="font-medium">200 Innovation Drive, Suite 400, San Francisco, CA 94105</p>
+                      <p className="font-medium">Ballabgarh, Faridabad sec 58 CN-46</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -257,7 +257,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-sm text-blue-200">Business Hours</p>
-                      <p className="font-medium">Mon - Fri: 9:00 AM - 6:00 PM PST</p>
+                      <p className="font-medium">Mon - Fri: 9:00 AM - 6:00 PM</p>
                     </div>
                   </div>
                 </div>
@@ -282,7 +282,7 @@ export default function Contact() {
                     <MapPin className="w-5 h-5 text-blue-600" />
                     <h4 className="font-bold text-gray-900">Our Headquarters</h4>
                   </div>
-                  <p className="text-gray-600 text-sm">200 Innovation Drive, Suite 400, San Francisco, CA 94105</p>
+                  <p className="text-gray-600 text-sm">Ballabgarh, Faridabad sec 58 CN-46</p>
                 </div>
               </div>
             </motion.div>

@@ -3,7 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import logo from "@/assets/logo.svg"
-import { Globe, ExternalLink, MessageCircle, Video } from "lucide-react"
+import { Globe, ExternalLink, MessageCircle, Video, MapPin, Mail, Phone } from "lucide-react"
 
 const services = [
   { name: "Web Development", href: "/services" },
@@ -53,9 +53,13 @@ export default function Footer() {
               />
             </Link>
             <p className="text-gray-500 text-sm leading-relaxed mb-6">
-              U.S.-based digital transformation partner serving Fortune 500
-              companies and high-growth startups across America.
+              Empowering businesses with innovative digital solutions. Connect with us to turn your vision into reality.
             </p>
+            <div className="flex flex-col gap-2 mb-6 text-gray-500 text-sm">
+              <span className="flex items-center gap-2"><MapPin size={14} className="text-blue-500" /> Ballabgarh, Faridabad sec 58 CN-46</span>
+              <span className="flex items-center gap-2"><Mail size={14} className="text-blue-500" /> innovate@bharat-io.com</span>
+              <span className="flex items-center gap-2"><Phone size={14} className="text-blue-500" /> +919821474604</span>
+            </div>
             <div className="flex gap-3">
               {socialLinks.map(({ icon: Icon, href, label }) => (
                 <Link
@@ -122,7 +126,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-gray-200 text-center text-gray-400 text-sm">
-          &copy; {new Date().getFullYear()} BharatIO Inc. All rights reserved. Headquartered in San Francisco, CA.
+          &copy; {new Date().getFullYear()} BharatIO Inc. All rights reserved. Headquartered in Faridabad, India.
         </div>
       </div>
     </footer>
